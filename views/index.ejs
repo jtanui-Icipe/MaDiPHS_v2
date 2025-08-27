@@ -1,0 +1,1541 @@
+ <!DOCTYPE html>
+  <html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Bootstrap 3.3.6 -->
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        background-color: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        padding: 1px;
+        width: 90%;
+        max-width: 53vh;
+        text-align: center;
+      }
+
+      h1 {
+        color: #2c3e50;
+        margin-bottom: 30px;
+      }
+
+      .risk-display {
+        margin: 5px 0;
+        font-size: 14px;
+        font-weight: 600;
+        min-height: 32px;
+        transition: color 0.3s ease;
+      }
+
+      .slider-container {
+        width: 100%;
+        margin: 40px 0;
+        position: relative;
+      }
+
+      /* Base slider styles */
+      input[type="range"] {
+        -webkit-appearance: none;
+        width: 80vh;
+        height: 8px;
+        border-radius: 4px;
+        background: #ddd; /* Solid color instead of gradient */
+        outline: none;
+        margin: 15px 0;
+      }
+
+      /* Slider thumb - we'll use CSS variables for dynamic coloring */
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--thumb-color, #4caf50);
+        border: 3px solid white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--thumb-color, #4caf50);
+        border: 3px solid white;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      /* Labels for risk levels */
+      .risk-labels {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+        color: #7f8c8d;
+        font-size: 14px;
+        font-weight: 500;
+      }
+
+      .risk-labels span {
+        position: relative;
+        padding-top: 10px;
+      }
+
+      .risk-labels span::before {
+        content: '';
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 10px;
+        background-color: #ddd;
+      }
+
+      .description {
+        color: #7f8c8d;
+        margin-top: 30px;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .risk-details {
+        text-align: left;
+        margin-top: 25px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        border-left: 4px solid var(--thumb-color, #4caf50);
+        transition: border-color 0.3s ease;
+      }
+
+      .risk-details h3 {
+        margin-bottom: 10px;
+        color: #2c3e50;
+      }
+
+      .risk-details p {
+        color: #7f8c8d;
+        line-height: 1.5;
+      }
+    </style>
+
+    <!-- Bootstrap 3.3.6 -->
+    <link rel="stylesheet" href="/assets/bootstrap/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- daterange picker -->
+    <link rel="stylesheet" href="/assets/plugins/daterangepicker/daterangepicker.css">
+    <!-- bootstrap datepicker -->
+    <link rel="stylesheet" href="/assets/plugins/datepicker/datepicker3.css">
+    <!-- iCheck for checkboxes and radio inputs -->
+    <link rel="stylesheet" href="/assets/plugins/iCheck/all.css">
+    <!-- Bootstrap Color Picker -->
+    <link rel="stylesheet" href="/assets/plugins/colorpicker/bootstrap-colorpicker.min.css">
+    <!-- Bootstrap time Picker -->
+    <link rel="stylesheet" href="/assets/plugins/timepicker/bootstrap-timepicker.min.css">
+    <!-- Select2 -->
+    <link rel="stylesheet" href="/assets/plugins/select2/select2.min.css">
+    <!-- Theme style -->
+    <link rel="stylesheet" href="/assets/dist/css/AdminLTE.min.css">
+    <!-- AdminLTE Skins. Choose a skin from the css/skins
+         folder instead of downloading all of them to reduce the load. -->
+    <link rel="stylesheet" href="/assets/dist/css/skins/_all-skins.min.css">
+
+    <!-- bootstrap slider -->
+    <link rel="stylesheet" href="/assets/plugins/bootstrap-slider/slider.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css">
+    <!-- Ionicons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    <!-- Ion Slider -->
+    <link rel="stylesheet" href="/assets/plugins/ionslider/ion.rangeSlider.css">
+    <!-- ion slider Nice -->
+    <link rel="stylesheet" href="/assets/plugins/ionslider/ion.rangeSlider.skinNice.css">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+      }
+      #viewDiv {
+        flex: 0 0 80%; /* 80% of the body height */
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        margin-top: 52px;
+        overflow: hidden;
+        border: 1px solid #ddd;
+        position: relative;
+        width: 100%;
+        height:100%
+        display: flex;
+      }
+
+    </style>
+
+
+
+    <![endif]-->
+    <link rel="stylesheet" href="https://js.arcgis.com/4.32/esri/themes/light/main.css" />
+  </head>
+  <!-- sidebar-collapse -->
+  <body class="hold-transition skin-blue sidebar-mini ">
+
+  <div class="wrapper">
+
+    <header class="main-header">
+
+      <!-- Logo -->
+      <a href="index2.html" class="logo">
+        <!-- mini logo for sidebar mini 50x50 pixels -->
+        <span class="logo-mini">MaDiPHS</span>
+        <!-- logo for regular state and mobile devices -->
+        <span class="logo-lg">MaDiPHS</span>
+      </a>
+
+      <!-- Header Navbar: style can be found in header.less -->
+      <nav class="navbar navbar-static-top">
+        <!-- Sidebar toggle button-->
+        <a href="#" class="sidebar-toggle" data-toggle="offcanvas" role="button">
+          <span class="sr-only">Toggle navigation</span>
+        </a>
+        <!-- Navbar Right Menu -->
+        <div class="navbar-custom-menu">
+          <ul class="nav navbar-nav">
+            <!-- Messages: style can be found in dropdown.less-->
+            <li class="dropdown messages-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-envelope-o"></i>
+                <span class="label label-success">4</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="header">You have 4 messages</li>
+                <li>
+                  <!-- inner menu: contains the actual data -->
+                  <ul class="menu">
+                    <li><!-- start message -->
+                      <a href="#">
+                        <div class="pull-left">
+                          <img src="dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                        </div>
+                        <h4>
+                          Support Team
+                          <small><i class="fa fa-clock-o"></i> 5 mins</small>
+                        </h4>
+                        <p>Why not buy a new awesome theme?</p>
+                      </a>
+                    </li>
+                    <!-- end message -->
+                    <li>
+                      <a href="#">
+                        <div class="pull-left">
+                          <img src="dist/img/user3-128x128.jpg" class="img-circle" alt="User Image">
+                        </div>
+                        <h4>
+                          AdminLTE Design Team
+                          <small><i class="fa fa-clock-o"></i> 2 hours</small>
+                        </h4>
+                        <p>Why not buy a new awesome theme?</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <div class="pull-left">
+                          <img src="dist/img/user4-128x128.jpg" class="img-circle" alt="User Image">
+                        </div>
+                        <h4>
+                          Developers
+                          <small><i class="fa fa-clock-o"></i> Today</small>
+                        </h4>
+                        <p>Why not buy a new awesome theme?</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <div class="pull-left">
+                          <img src="dist/img/user3-128x128.jpg" class="img-circle" alt="User Image">
+                        </div>
+                        <h4>
+                          Sales Department
+                          <small><i class="fa fa-clock-o"></i> Yesterday</small>
+                        </h4>
+                        <p>Why not buy a new awesome theme?</p>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <div class="pull-left">
+                          <img src="dist/img/user4-128x128.jpg" class="img-circle" alt="User Image">
+                        </div>
+                        <h4>
+                          Reviewers
+                          <small><i class="fa fa-clock-o"></i> 2 days</small>
+                        </h4>
+                        <p>Why not buy a new awesome theme?</p>
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="footer"><a href="#">See All Messages</a></li>
+              </ul>
+            </li>
+            <!-- Notifications: style can be found in dropdown.less -->
+            <li class="dropdown notifications-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-bell-o"></i>
+                <span class="label label-warning">10</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="header">You have 10 notifications</li>
+                <li>
+                  <!-- inner menu: contains the actual data -->
+                  <ul class="menu">
+                    <li>
+                      <a href="#">
+                        <i class="fa fa-users text-aqua"></i> 5 new members joined today
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <i class="fa fa-warning text-yellow"></i> Very long description here that may not fit into the
+                        page and may cause design problems
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <i class="fa fa-users text-red"></i> 5 new members joined
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <i class="fa fa-shopping-cart text-green"></i> 25 sales made
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#">
+                        <i class="fa fa-user text-red"></i> You changed your username
+                      </a>
+                    </li>
+                  </ul>
+                </li>
+                <li class="footer"><a href="#">View all</a></li>
+              </ul>
+            </li>
+            <!-- Tasks: style can be found in dropdown.less -->
+            <li class="dropdown tasks-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-flag-o"></i>
+                <span class="label label-danger">9</span>
+              </a>
+              <ul class="dropdown-menu">
+                <li class="header">You have 9 tasks</li>
+                <li>
+                  <!-- inner menu: contains the actual data -->
+                  <ul class="menu">
+                    <li><!-- Task item -->
+                      <a href="#">
+                        <h3>
+                          Design some buttons
+                          <small class="pull-right">20%</small>
+                        </h3>
+                        <div class="progress xs">
+                          <div class="progress-bar progress-bar-aqua" style="width: 20%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            <span class="sr-only">20% Complete</span>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <!-- end task item -->
+                    <li><!-- Task item -->
+                      <a href="#">
+                        <h3>
+                          Create a nice theme
+                          <small class="pull-right">40%</small>
+                        </h3>
+                        <div class="progress xs">
+                          <div class="progress-bar progress-bar-green" style="width: 40%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            <span class="sr-only">40% Complete</span>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <!-- end task item -->
+                    <li><!-- Task item -->
+                      <a href="#">
+                        <h3>
+                          Some task I need to do
+                          <small class="pull-right">60%</small>
+                        </h3>
+                        <div class="progress xs">
+                          <div class="progress-bar progress-bar-red" style="width: 60%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            <span class="sr-only">60% Complete</span>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <!-- end task item -->
+                    <li><!-- Task item -->
+                      <a href="#">
+                        <h3>
+                          Make beautiful transitions
+                          <small class="pull-right">80%</small>
+                        </h3>
+                        <div class="progress xs">
+                          <div class="progress-bar progress-bar-yellow" style="width: 80%" role="progressbar" aria-valuenow="20" aria-valuemin="0" aria-valuemax="100">
+                            <span class="sr-only">80% Complete</span>
+                          </div>
+                        </div>
+                      </a>
+                    </li>
+                    <!-- end task item -->
+                  </ul>
+                </li>
+                <li class="footer">
+                  <a href="#">View all tasks</a>
+                </li>
+              </ul>
+            </li>
+            <!-- User Account: style can be found in dropdown.less -->
+            <li class="dropdown user user-menu">
+              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                <img src="dist/img/user2-160x160.jpg" class="user-image" alt="User Image">
+                <span class="hidden-xs">Joel Tanui</span>
+              </a>
+              <ul class="dropdown-menu">
+                <!-- User image -->
+                <li class="user-header">
+                  <img src="dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+
+                  <p>
+                    Alexander Pierce - Web Developer
+                    <small>Member since Nov. 2012</small>
+                  </p>
+                </li>
+                <!-- Menu Body -->
+                <li class="user-body">
+                  <div class="row">
+                    <div class="col-xs-4 text-center">
+                      <a href="#">Followers</a>
+                    </div>
+                    <div class="col-xs-4 text-center">
+                      <a href="#">Sales</a>
+                    </div>
+                    <div class="col-xs-4 text-center">
+                      <a href="#">Friends</a>
+                    </div>
+                  </div>
+                  <!-- /.row -->
+                </li>
+                <!-- Menu Footer-->
+                <li class="user-footer">
+                  <div class="pull-left">
+                    <a href="#" class="btn btn-default btn-flat">Profile</a>
+                  </div>
+                  <div class="pull-right">
+                    <a href="#" class="btn btn-default btn-flat">Sign out</a>
+                  </div>
+                </li>
+              </ul>
+            </li>
+            <!-- Control Sidebar Toggle Button -->
+            <li>
+              <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
+            </li>
+          </ul>
+        </div>
+
+      </nav>
+    </header>
+    <!-- Left side column. contains the logo and sidebar -->
+    <aside class="main-sidebar">
+      <!-- sidebar: style can be found in sidebar.less -->
+      <section class="sidebar">
+        <!-- Sidebar user panel -->
+        <div class="user-panel">
+          <div class="pull-left image">
+            <img src="dist/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+          </div>
+          <div class="pull-left info">
+            <p>Joel Tanui</p>
+            <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+          </div>
+        </div>
+        <!-- search form -->
+        <form action="#" method="get" class="sidebar-form">
+          <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Search...">
+            <span class="input-group-btn">
+                <button type="submit" name="search" id="search-btn" class="btn btn-flat"><i class="fa fa-search"></i>
+                </button>
+              </span>
+          </div>
+        </form>
+        <!-- /.search form -->
+        <!-- sidebar menu: : style can be found in sidebar.less -->
+        <ul class="sidebar-menu">
+          <li class="header">MAIN NAVIGATION</li>
+          <li class="active treeview">
+            <a href="#">
+              <i class="fa fa-dashboard"></i> <span>Select Pest</span>
+              <span class="pull-right-container">
+              <i class="fa fa-angle-left pull-right"></i>
+            </span>
+            </a>
+            <ul class="treeview-menu">
+              <% pests.forEach(function(item) { %>
+              <li><a href="#" data-pest="<%= item.pest_weed %>" class="pest_weed"><i class="fa fa-circle-o"></i><%= item.pest_weed %></a></li>
+                <% }) %>
+            </ul>
+
+          </li>
+
+        </ul>
+      </section>
+      <!-- /.sidebar -->
+    </aside>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+      <!-- Content Header (Page header) -->
+      <section class="content-header">
+        <h1>
+          Dashboard
+          <small>Version 2.0</small>
+        </h1>
+        <ol class="breadcrumb">
+          <li><a href="#"><i class="fa fa-dashboard"></i> Home</a></li>
+          <li class="active">Dashboard</li>
+        </ol>
+      </section>
+
+      <!-- Main content -->
+      <section class="content">
+
+        <div class="row">
+
+          <div class="col-md-12">
+
+            <!-- Info boxes -->
+            <div class="row">
+              <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="info-box">
+                  <span class="info-box-icon bg-aqua"><i class="fa fa-fw fa-map"></i></span>
+
+                  <div class="info-box-content">
+                    <span class="info-box-text">Total Risk Maps</span>
+                    <span class="info-box-number">3</span>
+                  </div>
+                  <!-- /.info-box-content -->
+                </div>
+                <!-- /.info-box -->
+              </div>
+              <!-- /.col -->
+              <% CountPestData.forEach(function(count) { %>
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                  <div class="info-box">
+                    <span class="info-box-icon bg-red"><i class="fa fa-fw fa-map"></i></span>
+                    <div class="info-box-content">
+                      <span class="info-box-text"><%= count._id %></span>
+                      <span class="info-box-number"><%= count.count %></span>
+                    </div>
+                  </div>
+                </div>
+              <% }) %>
+              <!-- /.col -->
+
+              <!-- fix for small devices only -->
+              <div class="clearfix visible-sm-block"></div>
+
+            </div>
+            <!-- /.row -->
+
+
+            <div class="box">
+              <div class="box-header with-border">
+<!--                <h3 class="box-title">Monthly Recap Report</h3>-->
+
+                <div class="col-sm-4 invoice-col">
+                  <div class="form-group">
+                    <label>Select Risk Period <span id="selected_pest"></span></label>
+                    <select class="form-control select2" id="risk_period" style="width: 100%;">
+                      <option selected="selected">Select Date Range</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="row invoice-info">
+                  <div class="col-sm-2 invoice-col">
+                    <div class="form-group">
+                      <label>Select By District</label>
+                      <select class="form-control"  id="District_dropdown" style="width: 100%;">
+                        <option selected="selected" disabled></option>
+                        </select>
+                    </div>
+                  </div>
+                  <!-- /.col -->
+                  <div class="col-sm-2 invoice-col">
+                    <div class="form-group">
+                      <label>Select By EPA</label>
+                      <select class="form-control" id="EPA_dropdown" style="width: 100%;">
+                        <option selected="selected" disabled></option>
+
+                      </select>
+                    </div>
+                  </div>
+                  <!-- /.col -->
+
+                  <div class="col-sm-2 invoice-col">
+
+                  </div>
+                </div>
+                  <!-- /.col -->
+
+
+
+                <div class="box-tools pull-right">
+                  <button type="button" class="btn bg-navy btn-flat margin btn btn-block btn-info btn-sm">Clear Selection</button>
+                </div>
+
+
+                <!-- TOPPPPPPPPPPPPPPPPPP  -->
+               
+
+              </div>
+              <!-- /.box-header -->
+              <div class="box-body">
+                <div class="row">
+                  <div class="col-md-8">
+                    <h5 class="text-center">
+                      <strong><span id="Risk_Period"></span></strong>
+                    </h5>
+
+                      <!-- Sales Chart Canvas -->
+                     <!-- <canvas id="salesChart" ></canvas>-->
+                     <div style="height: 100vh;" id="viewDiv">
+
+                     </div>
+
+
+
+
+                    <!-- /.chart-responsive -->
+                  </div>
+                  <!-- /.col -->
+
+                  <div class="col-md-4">
+
+                    <!-- Start from here districts-->
+                    <div class="box box-default" id="risk_level_filter">
+                      <div class="box-header with-border">
+                        <i class="fa fa-filter"></i>
+
+                        <h3 class="box-title">Filter by Risk level</h3>
+                      </div>
+                      <!-- /.box-header -->
+                      <div class="box-body">
+
+                        <div class="container">
+                          <div class="risk-display" id="currentRisk">Select a risk level</div>
+
+                          <div class="slider-container">
+                            <input type="range" style="width:50vh;" min="0" max="2" value="0" step="1" id="riskSlider">
+
+                            <div class="risk-labels">
+                              <span>Low Risk</span>
+                              <span>Moderate Risk</span>
+                              <span>High Risk</span>
+                            </div>
+                          </div>
+
+                        <div class="risk-details" id="riskDetails">
+                        <h3>Low Risk Details</h3>
+                        <p>This level indicates minor threats that can be managed with routine monitoring and basic preventive measures.</p>
+                       </div>
+
+                     <p class="description">Drag the slider to see different risk levels and their corresponding colors.</p>
+                        </div>
+
+                      </div>
+                      <!-- /.box-body -->
+                    </div>
+
+                    <div class="box box-solid">
+                      <div class="box-header with-border">
+                        <i class="fa fa-book"></i>
+                        <h3 class="box-title">Pest Weed Advisories</h3>
+                      </div>
+                      <!-- /.box-header -->
+                      <div class="box-body">
+                        <div class="box-group" id="accordion"></div>
+                      </div>
+                      <!-- /.box-body -->
+                    </div>
+                  </div>
+
+                <!-- /.row -->
+              </div>
+              <!-- ./box-body -->
+            </div>
+            <!-- /.box -->
+          </div>
+          <!-- /.col -->
+        </div>
+        <!-- /.row -->
+      <!-- /.content -->
+    </div>
+    <!-- /.content-wrapper -->
+
+<!--    <footer class="main-footer">-->
+<!--      <div class="pull-right hidden-xs">-->
+<!--        <b>Version</b> 2.3.12-->
+<!--      </div>-->
+<!--      <strong>Copyright &copy; 2014-2016 <a href="http://almsaeedstudio.com">Almsaeed Studio</a>.</strong> All rights-->
+<!--      reserved.-->
+<!--    </footer>-->
+
+    <!-- Control Sidebar -->
+    <aside class="control-sidebar control-sidebar-dark">
+      <!-- Create the tabs -->
+      <ul class="nav nav-tabs nav-justified control-sidebar-tabs">
+        <li><a href="#control-sidebar-home-tab" data-toggle="tab"><i class="fa fa-home"></i></a></li>
+        <li><a href="#control-sidebar-settings-tab" data-toggle="tab"><i class="fa fa-gears"></i></a></li>
+      </ul>
+      <!-- Tab panes -->
+      <div class="tab-content">
+        <!-- Home tab content -->
+        <div class="tab-pane" id="control-sidebar-home-tab">
+          <h3 class="control-sidebar-heading">Recent Activity</h3>
+          <ul class="control-sidebar-menu">
+            <li>
+              <a href="javascript:void(0)">
+                <i class="menu-icon fa fa-birthday-cake bg-red"></i>
+
+                <div class="menu-info">
+                  <h4 class="control-sidebar-subheading">Langdon's Birthday</h4>
+
+                  <p>Will be 23 on April 24th</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <i class="menu-icon fa fa-user bg-yellow"></i>
+
+                <div class="menu-info">
+                  <h4 class="control-sidebar-subheading">Frodo Updated His Profile</h4>
+
+                  <p>New phone +1(800)555-1234</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <i class="menu-icon fa fa-envelope-o bg-light-blue"></i>
+
+                <div class="menu-info">
+                  <h4 class="control-sidebar-subheading">Nora Joined Mailing List</h4>
+
+                  <p>nora@example.com</p>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <i class="menu-icon fa fa-file-code-o bg-green"></i>
+
+                <div class="menu-info">
+                  <h4 class="control-sidebar-subheading">Cron Job 254 Executed</h4>
+
+                  <p>Execution time 5 seconds</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <!-- /.control-sidebar-menu -->
+
+          <h3 class="control-sidebar-heading">Tasks Progress</h3>
+          <ul class="control-sidebar-menu">
+            <li>
+              <a href="javascript:void(0)">
+                <h4 class="control-sidebar-subheading">
+                  Custom Template Design
+                  <span class="label label-danger pull-right">70%</span>
+                </h4>
+
+                <div class="progress progress-xxs">
+                  <div class="progress-bar progress-bar-danger" style="width: 70%"></div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <h4 class="control-sidebar-subheading">
+                  Update Resume
+                  <span class="label label-success pull-right">95%</span>
+                </h4>
+
+                <div class="progress progress-xxs">
+                  <div class="progress-bar progress-bar-success" style="width: 95%"></div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <h4 class="control-sidebar-subheading">
+                  Laravel Integration
+                  <span class="label label-warning pull-right">50%</span>
+                </h4>
+
+                <div class="progress progress-xxs">
+                  <div class="progress-bar progress-bar-warning" style="width: 50%"></div>
+                </div>
+              </a>
+            </li>
+            <li>
+              <a href="javascript:void(0)">
+                <h4 class="control-sidebar-subheading">
+                  Back End Framework
+                  <span class="label label-primary pull-right">68%</span>
+                </h4>
+
+                <div class="progress progress-xxs">
+                  <div class="progress-bar progress-bar-primary" style="width: 68%"></div>
+                </div>
+              </a>
+            </li>
+          </ul>
+          <!-- /.control-sidebar-menu -->
+
+        </div>
+        <!-- /.tab-pane -->
+
+        <!-- Settings tab content -->
+        <div class="tab-pane" id="control-sidebar-settings-tab">
+          <form method="post">
+            <h3 class="control-sidebar-heading">General Settings</h3>
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Report panel usage
+                <input type="checkbox" class="pull-right" checked>
+              </label>
+
+              <p>
+                Some information about this general settings option
+              </p>
+            </div>
+            <!-- /.form-group -->
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Allow mail redirect
+                <input type="checkbox" class="pull-right" checked>
+              </label>
+
+              <p>
+                Other sets of options are available
+              </p>
+            </div>
+            <!-- /.form-group -->
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Expose author name in posts
+                <input type="checkbox" class="pull-right" checked>
+              </label>
+
+              <p>
+                Allow the user to show his name in blog posts
+              </p>
+            </div>
+            <!-- /.form-group -->
+
+            <h3 class="control-sidebar-heading">Chat Settings</h3>
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Show me as online
+                <input type="checkbox" class="pull-right" checked>
+              </label>
+            </div>
+            <!-- /.form-group -->
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Turn off notifications
+                <input type="checkbox" class="pull-right">
+              </label>
+            </div>
+            <!-- /.form-group -->
+
+            <div class="form-group">
+              <label class="control-sidebar-subheading">
+                Delete chat history
+                <a href="javascript:void(0)" class="text-red pull-right"><i class="fa fa-trash-o"></i></a>
+              </label>
+            </div>
+            <!-- /.form-group -->
+          </form>
+        </div>
+        <!-- /.tab-pane -->
+      </div>
+    </aside>
+    <!-- /.control-sidebar -->
+    <!-- Add the sidebar's background. This div must be placed
+         immediately after the control sidebar -->
+    <div class="control-sidebar-bg"></div>
+
+  </div>
+  </body>
+  <!-- jQuery 2.2.3 -->
+  <script src="/assets/plugins/jQuery/jquery-2.2.3.min.js"></script>
+  <!-- Bootstrap 3.3.6 -->
+  <script src="/assets/bootstrap/js/bootstrap.min.js"></script>
+  <!-- Select2 -->
+  <script src="/assets/plugins/select2/select2.full.min.js"></script>
+  <!-- InputMask -->
+  <script src="/assets/plugins/input-mask/jquery.inputmask.js"></script>
+  <script src="/assets/plugins/input-mask/jquery.inputmask.date.extensions.js"></script>
+  <script src="/assets/plugins/input-mask/jquery.inputmask.extensions.js"></script>
+  <!-- date-range-picker -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.11.2/moment.min.js"></script>
+  <script src="/assets/plugins/daterangepicker/daterangepicker.js"></script>
+  <!-- bootstrap datepicker -->
+  <script src="/assets/plugins/datepicker/bootstrap-datepicker.js"></script>
+  <!-- bootstrap color picker -->
+  <script src="/assets/plugins/colorpicker/bootstrap-colorpicker.min.js"></script>
+  <!-- bootstrap time picker -->
+  <script src="/assets/plugins/timepicker/bootstrap-timepicker.min.js"></script>
+    <!-- Bootstrap slider -->
+    <script src="/assets/plugins/bootstrap-slider/bootstrap-slider.js"></script>
+    <!-- Ion Slider -->
+    <script src="/assets/plugins/ionslider/ion.rangeSlider.min.js"></script>
+  <!-- SlimScroll 1.3.0 -->
+  <script src="/assets/plugins/slimScroll/jquery.slimscroll.min.js"></script>
+  <!-- iCheck 1.0.1 -->
+  <script src="/assets/plugins/iCheck/icheck.min.js"></script>
+  <!-- FastClick -->
+  <script src="/assets/plugins/fastclick/fastclick.js"></script>
+  <!-- AdminLTE App -->
+  <script src="/assets/dist/js/app.min.js"></script>
+  <!-- AdminLTE for demo purposes -->
+  <script src="/assets/dist/js/demo.js"></script>
+  <!-- Page script -->
+  <script  src="https://js.arcgis.com/4.32/"></script>
+  <script>
+    require([
+      "esri/Map",
+      "esri/views/MapView",
+      "esri/widgets/Search",
+      "esri/geometry/support/webMercatorUtils",
+      "esri/Graphic", // Add Graphic module
+      "esri/layers/GraphicsLayer", // Add GraphicsLayer module
+      "esri/layers/FeatureLayer",
+      "esri/widgets/LayerList",
+      "esri/geometry/Extent",
+      "esri/layers/WMSLayer",
+       "esri/widgets/Legend"
+    ], (Map, MapView, Search, webMercatorUtils, Graphic, GraphicsLayer,FeatureLayer,LayerList,Extent,WMSLayer,Legend) => {
+
+      let modelLayer;
+      let modelLegend;
+
+      $('#risk_level_filter').hide();
+
+      let geoserver  = "https://test-dmmg.icipe.org";
+
+      var malawiExtent = new Extent({"xmin":32.687999999999995,"ymin":-17.127,"xmax":35.9145,"ymax":-9.3645,"spatialReference":{"wkid":4326}});
+
+      const outlineRenderer = {
+        type: "simple",
+        symbol: {
+          type: "simple-fill",
+          color: [0, 0, 0, 0], // transparent fill
+          outline: {
+            color: [255, 13, 44],
+            width: 2
+          }
+        }
+      };
+
+      const map = new Map({
+        basemap: "hybrid",
+        ground: "world-elevation"
+      });
+
+      const view = new MapView({
+        container: "viewDiv",
+        map: map,
+        extent: malawiExtent
+      });
+
+
+
+
+
+      const EPALayer = new FeatureLayer({
+        url: "https://services2.arcgis.com/Au1jHspy4sDVkMWq/arcgis/rest/services/malawi_EPA/FeatureServer/0",
+        outFields: ["NAME"],
+        title: "MALAWI EPA",
+        renderer: outlineRenderer,
+        visible: false
+      });
+
+      const DistrictLayer = new FeatureLayer({
+        url: "https://services2.arcgis.com/Au1jHspy4sDVkMWq/arcgis/rest/services/malawi_District/FeatureServer/0",
+        outFields: ["NAME_1"],
+        title: "MALAWI DISTRICTS",
+        renderer: outlineRenderer,
+        visible: false
+      });
+
+
+
+      const layerList = new LayerList({
+        view: view
+      });
+      view.ui.add(layerList, "top-right");
+
+
+      map.add(EPALayer);
+      map.add(DistrictLayer);
+
+
+      async function DistrictsDropdown() {
+
+
+
+        try {
+          await view.whenLayerView(DistrictLayer);
+          const result = await DistrictLayer.queryFeatures({
+            where: "1=1",
+            outFields: ["NAME_1"],
+            returnGeometry: false
+          });
+
+          const names = result.features.map(f => f.attributes.NAME_1);
+          const uniqueNames = [...new Set(names)].sort();
+          const dropdown = document.getElementById("District_dropdown");
+          const EPA_dropdown = document.getElementById("EPA_dropdown");
+
+          uniqueNames.forEach(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            dropdown.appendChild(option);
+          });
+
+          dropdown.addEventListener("change", async () => {
+
+            EPALayer.visible = false;
+            EPA_dropdown.value = "";
+
+            const selectedName = dropdown.value;
+            const res = await DistrictLayer.queryFeatures({
+              where: `NAME_1 = '${selectedName}'`,
+              outFields: ["NAME_1"],
+              returnGeometry: true
+            });
+            if (res.features.length > 0) {
+              DistrictLayer.visible = true; // Show layer when selection is made
+              const feature = res.features[0];
+
+              // Highlight feature
+              view.graphics.removeAll();
+              const highlightGraphic = new Graphic({
+                geometry: feature.geometry,
+                symbol: {
+                  type: "simple-fill",
+                  color: [0, 0, 0, 0], // transparent fill
+                  outline: {
+                    color: [255, 255, 44],
+                    width: 2
+                  }
+                }
+              });
+              view.graphics.add(highlightGraphic);
+              view.goTo(res.features, { duration: 3000 });
+
+            }
+          });
+        } catch (err) {
+          console.error(err);
+        }
+
+        //$(".select2EPA").select2();
+      }
+      async function EPADropdown() {
+
+        try {
+          await view.whenLayerView(EPALayer);
+          const result = await EPALayer.queryFeatures({
+            where: "1=1",
+            outFields: ["NAME"],
+            returnGeometry: false
+          });
+
+          const names = result.features.map(f => f.attributes.NAME);
+          const uniqueNames = [...new Set(names)].sort();
+          const dropdown = document.getElementById("EPA_dropdown");
+          const District_dropdown = document.getElementById("District_dropdown");
+
+          uniqueNames.forEach(name => {
+            const option = document.createElement("option");
+            option.value = name;
+            option.textContent = name;
+            dropdown.appendChild(option);
+          });
+
+          dropdown.addEventListener("change", async () => {
+
+            DistrictLayer.visible = false;
+            District_dropdown.value = "";
+
+            const selectedName = dropdown.value;
+            const res = await EPALayer.queryFeatures({
+              where: `NAME = '${selectedName}'`,
+              outFields: ["NAME"],
+              returnGeometry: true
+            });
+            if (res.features.length > 0) {
+              EPALayer.visible = true; // Show layer when selection is made
+              const feature = res.features[0];
+
+              // Highlight feature
+              view.graphics.removeAll();
+              const highlightGraphic = new Graphic({
+                geometry: feature.geometry,
+                symbol: {
+                  type: "simple-fill",
+                  color: [0, 0, 0, 0], // transparent fill
+                  outline: {
+                    color: [255, 255, 44],
+                    width: 2
+                  }
+                }
+              });
+              view.graphics.add(highlightGraphic);
+              view.goTo(res.features, { duration: 3000 });
+
+            }
+          });
+        } catch (err) {
+          console.error(err);
+        }
+
+        //$(".select2EPA").select2();
+      }
+
+      EPADropdown();
+      DistrictsDropdown();
+      loadAdvisories();
+
+
+      document.getElementById("risk_period").addEventListener("change", function() {
+        $('#risk_level_filter').show();
+        localStorage.removeItem("layerName");
+
+        const layerName = this.value;
+
+        // Get selected option element
+        const selectedOption = this.options[this.selectedIndex];
+
+        // Value (from value attribute)
+        const selectedValue = selectedOption.value;
+
+        // Text content (between <option> ... </option>)
+        const selectedText = selectedOption.textContent;
+
+        // Show it in a span
+       // document.getElementById("chosen_period").textContent = selectedValue;
+
+        // Optional: send to backend
+        console.log("Selected risk period:", layerName);
+        showRisksMapa(layerName,selectedText)
+
+        filterByRisk(layerName)
+
+      });
+
+      //Get Risk period from the models
+      document.querySelectorAll(".pest_weed").forEach(link => {
+
+        localStorage.removeItem("RiskName");
+
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          let pestName = this.getAttribute("data-pest");
+          document.getElementById("selected_pest").textContent = "for "+ pestName +"";
+
+          localStorage.setItem("RiskName", pestName);
+
+          // Send pestName to backend using fetch
+          fetch(`http://localhost:6500/search_model_metadata?pest=${encodeURIComponent(pestName)}`)
+                  .then(res => res.json())
+                  .then(data => {
+                    console.log("Query Results:", data);
+
+                    loadRiskPeriods(data)
+
+                  })
+                  .catch(err => console.error(err));
+        });
+      });
+
+      function filterByRisk(layerName) {
+        // Sample pest data with risk types and colors
+        const pestData = [
+          {
+            risk_type: "Low",
+            value: "1",
+            pest_weed: "Minor threat",
+            color: "76, 175, 80",
+            details: "This level indicates minor threats that can be managed with routine monitoring and basic preventive measures."
+          },
+          {
+            risk_type: "Moderate",
+            value: "2",
+            pest_weed: "Moderate threat",
+            color: "255, 154, 61",
+            details: "This level requires more focused attention and may need targeted interventions to prevent escalation."
+          },
+          {
+            risk_type: "High",
+            value: "3",
+            pest_weed: "Severe threat",
+            color: "255, 75, 75",
+            details: "This level represents serious threats that require immediate action and comprehensive management strategies."
+          }
+        ];
+
+        const slider = document.getElementById("riskSlider");
+        const currentRisk = document.getElementById("currentRisk");
+        const riskDetails = document.getElementById("riskDetails");
+
+        function updateRisk() {
+          const selected = pestData[slider.value];
+          currentRisk.textContent = `${selected.risk_type} Risk - ${selected.pest_weed}`;
+          currentRisk.style.color = `rgb(${selected.color})`;
+
+          // Update the thumb color using CSS variable
+          document.documentElement.style.setProperty('--thumb-color', `rgb(${selected.color})`);
+
+          // Update risk details
+          riskDetails.innerHTML = `
+                <h3>${selected.risk_type} Risk Details</h3>
+                <p>${selected.details}</p>
+            `;
+          riskDetails.style.borderLeftColor = `rgb(${selected.color})`;
+
+          applyRiskFilter(layerName,selected.value)
+
+        }
+
+        // Initialize the display
+       // updateRisk();
+
+        // Update when slider moves
+        slider.addEventListener("input", updateRisk);
+
+      }
+
+      function applyRiskFilter(layerName,riskValueInt){
+        let riskValue = parseInt(riskValueInt)
+        let colorMap;
+
+        switch(riskValue) {
+          case 2:  // Low Risk
+            colorMap = `
+        <ColorMap>
+            <ColorMapEntry color="#ffbf47" quantity="0.0" opacity="1.0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="0.1" opacity="0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="1.0" opacity="0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="2.0" opacity="0"/>
+        </ColorMap>`;
+            break;
+
+          case 1:  // Moderate Risk
+            colorMap = `
+        <ColorMap>
+            <ColorMapEntry color="#FFFFFF" quantity="0.0" opacity="0"/>
+            <ColorMapEntry color="#1a9641" quantity="1.0" opacity="1.0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="1.1" opacity="0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="2.0" opacity="0"/>
+        </ColorMap>`;
+            break;
+
+          case 3:  // High Risk
+            colorMap = `
+        <ColorMap>
+            <ColorMapEntry color="#FFFFFF" quantity="0.0" opacity="0"/>
+            <ColorMapEntry color="#FFFFFF" quantity="1.0" opacity="0"/>
+            <ColorMapEntry color="#d7191c" quantity="2.0" opacity="1.0"/>
+        </ColorMap>`;
+            break;
+        }
+
+// Build dynamic SLD body
+        const sldBody = `
+<StyledLayerDescriptor version="1.0.0"
+    xmlns="http://www.opengis.net/sld"
+    xmlns:ogc="http://www.opengis.net/ogc"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.opengis.net/sld http://schemas.opengis.net/sld/1.0.0/StyledLayerDescriptor.xsd">
+    <NamedLayer>
+        <Name>MaDiPHS:FAW.WARNING_STATUS.2025-02_01</Name>
+        <UserStyle>
+            <FeatureTypeStyle>
+                <Rule>
+                    <RasterSymbolizer>
+                        ${colorMap}
+                    </RasterSymbolizer>
+                </Rule>
+            </FeatureTypeStyle>
+        </UserStyle>
+    </NamedLayer>
+</StyledLayerDescriptor>`;
+
+        let RiskName = localStorage.getItem("RiskName");
+        let layerNameStored = localStorage.getItem("layerName");
+
+
+
+        // let legendUrl = `${geoserver}/geoserver/MaDiPHS/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=${layer_name}`;
+       // document.getElementById("Risk_Period").textContent = "Risk Map for period of : "+ selectedText +"   " + RiskName + "";
+
+        view.when(function() {
+      // Find the layer by id or index
+          let modelLayer1 = map.layers.find(function(layer) {
+            return layer.type === "wms";
+          });
+
+          if (modelLayer1) {
+            map.remove(modelLayer1);
+            console.log("Removed existing WMS layer");
+           }
+
+          let sameLayer = new WMSLayer({
+            url: ""+ geoserver +"/geoserver/MaDiPHS/wms",
+            sublayers: [
+              {
+                name: ""+ layerNameStored +"",
+                legendUrl: ""+ geoserver +"/geoserver/MaDiPHS/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=15&HEIGHT=25&LAYER="+layerName+"",
+                title:""+ RiskName +""
+              }
+            ]
+          });
+
+          map.add(sameLayer);
+          console.log("modelLayer1...",modelLayer1);
+          // view.goTo(modelLayer, { duration: 3000 });
+          sameLayer.zIndex = 1;
+
+
+
+          // Apply SLD to WMS layer
+          sameLayer.customParameters = {
+            SLD_BODY: sldBody,
+            _ts: new Date().getTime()  // Cache buster
+          };
+
+          // Refresh the layer
+          sameLayer.refresh();
+
+
+          if (sameLayer) {
+            console.log("Reusing existing WMS layer:", sameLayer);
+
+
+
+
+
+          }
+        });
+
+
+       // map.add(modelLayer);
+
+
+
+        // Hide status after a delay
+        setTimeout(() => {
+         // status.style.display = "none";
+        }, 2000);
+
+      }
+
+      async function showRisksMapa(layerName,selectedText){
+
+         console.log("layerName..",layerName);
+
+        localStorage.setItem("layerName", layerName);
+
+        let RiskName = localStorage.getItem("RiskName");
+
+
+       // let legendUrl = `${geoserver}/geoserver/MaDiPHS/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=20&HEIGHT=20&LAYER=${layer_name}`;
+        document.getElementById("Risk_Period").textContent = "Risk Map for period of : "+ selectedText +"   " + RiskName + "";
+
+        modelLayer = await new WMSLayer({
+          url: ""+ geoserver +"/geoserver/MaDiPHS/wms",
+          sublayers: [
+            {
+              name: ""+ layerName +"",
+              legendUrl: ""+ geoserver +"/geoserver/MaDiPHS/wms?REQUEST=GetLegendGraphic&VERSION=1.0.0&FORMAT=image/png&WIDTH=15&HEIGHT=25&LAYER="+layerName+"",
+              title:""+ RiskName +""
+            }
+          ]
+        });
+
+        map.add(modelLayer);
+       // view.goTo(modelLayer, { duration: 3000 });
+        modelLayer.zIndex = 1;
+
+        if (map.layers.indexOf(modelLayer) !== -1) {
+          // Remove the layer from the map
+          // map.layers.remove(wmsLayer);
+
+        }
+
+        modelLayer.zIndex = 1;
+
+
+
+      }
+
+      async function loadRiskPeriods(dates) {
+
+          const select = document.getElementById("risk_period");
+          select.innerHTML = '<option value="">-- Select Risk Period --</option>'; // reset
+
+          await dates.forEach(date => {
+            console.log(date);
+
+            // Convert ISO string to Date object
+            const d = new Date(date.date);
+            // Format to YYYY-MM-DD
+            const formatted = d.toISOString().split("T")[0];
+
+            // Add +10 days
+            const d2 = new Date(d);
+            d2.setDate(d2.getDate() + 10);
+            const endDate = d2.toISOString().split("T")[0];
+
+            const option = document.createElement("option");
+            option.value = date.layer_name;
+            option.textContent = `${formatted} to ${endDate}`;
+            select.appendChild(option);
+          });
+
+          // If you're using Select2, refresh it
+          if ($(select).data('select2')) {
+            $(select).trigger('change.select2');
+          }
+
+
+      }
+
+      async function loadAdvisories(){
+
+        const pestAdvisories = [
+          {
+            pest_weed: "Fall armyworm",
+            Advisories: [
+              "Use pheromone traps to monitor and mass-trap moths.",
+              "Plant early-maturing crop varieties to escape peak infestations.",
+              "Apply biological control such as Trichogramma parasitoids or Bacillus thuringiensis (Bt).",
+              "Practice crop rotation and intercropping to reduce buildup.",
+              "Handpick and destroy egg masses and larvae when possible."
+            ],
+            boxClass: "box-primary"
+          },
+          {
+            pest_weed: "Tuta absoluta",
+            Advisories: [
+              "Install pheromone traps for monitoring and mating disruption.",
+              "Remove and destroy infested plant parts and crop residues.",
+              "Use insect-proof nets in nurseries and greenhouses.",
+              "Apply biological control agents like Nesidiocoris tenuis and Trichogramma achaeae.",
+              "Rotate with non-solanaceous crops to break the pest cycle."
+            ],
+            boxClass: "box-danger"
+          },
+          {
+            pest_weed: "Stemborer",
+            Advisories: [
+              "Use push-pull technology (intercropping maize with Desmodium and planting Napier grass as trap crop).",
+              "Destroy crop residues and stubble after harvest to reduce carryover.",
+              "Encourage natural enemies like Cotesia flavipes (a parasitoid wasp).",
+              "Plant early and synchronously to avoid peak infestation.",
+              "Avoid continuous planting of susceptible cereals in the same field."
+            ],
+            boxClass: "box-success"
+          }
+        ];
+
+
+        const accordion = document.getElementById("accordion");
+
+
+        pestAdvisories.forEach((pest, index) => {
+          const collapseId = `collapse${index}`;
+
+
+// Create panel div
+          const panel = document.createElement("div");
+          panel.className = `panel box ${pest.boxClass}`;
+
+
+// Header
+          panel.innerHTML = `
+            <div class="box-header with-border">
+            <h4 class="box-title">
+            <a data-toggle="collapse" data-parent="#accordion" href="#${collapseId}">
+            ${pest.pest_weed}
+            </a>
+            </h4>
+            </div>
+            <div id="${collapseId}" class="panel-collapse collapse ${index === 0 ? 'in' : ''}">
+            <div class="box-body">
+            <ul>
+            ${pest.Advisories.map(advisory => `<li>${advisory}</li>`).join("")}
+            </ul>
+            </div>
+            </div>
+            `;
+
+
+          accordion.appendChild(panel);
+        });
+
+      }
+
+    });
+
+
+
+
+  </script>
+
+ </html>
